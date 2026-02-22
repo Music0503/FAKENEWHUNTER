@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Hunter : ภารกิจจับผิดข่าวปลอม</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Floating Particles -->
+    <canvas id="particles"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+        <div class="stat-box">
+            <span>ความน่าเชื่อถือ</span>
+            <span id="credibility-val" class="stat-val">100</span>
+        </div>
+        <div class="stat-box">
+            <span>ผู้ติดตาม</span>
+            <span id="followers-val" class="stat-val">100</span>
+        </div>
+    </div>
+
+    <!-- Fade Layer -->
+    <div id="fade-layer"></div>
+
+    <!-- Main Container -->
+    <main id="game-container">
+
+        <!-- Scene 1 : Hero -->
+        <section id="sec-1" class="active">
+            <video src="videos/1.mp4?v=2" autoplay muted loop playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <h1>นักล่าความจริง</h1>
+                <p>เพราะไม่ใช่ทุกข่าวบนโลกออนไลน์<br>คือความจริง</p>
+
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “ก่อนจะแชร์ข่าวอะไรก็ตาม...เราต้องคิดให้รอบคอบก่อนนะ”
+                </div>
+
+                <button class="btn primary go-next" data-target="sec-2">เริ่มต้นภารกิจ</button>
+            </div>
+        </section>
+
+        <!-- Scene 2 : Intro -->
+        <section id="sec-2">
+            <video src="videos/2.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <p>โลกออนไลน์เต็มไปด้วยข่าวสาร<br>แต่ข่าวปลอมเพียงหนึ่งครั้ง<br>อาจสร้างผลกระทบมากกว่าที่คิด</p>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “ข่าวในโลกออนไลน์มีเยอะมาก...แต่ไม่ใช่ทุกข่าวจะเป็นความจริง”
+                </div>
+                <button class="btn primary go-next" data-target="sec-3">เริ่มลุย!</button>
+            </div>
+        </section>
+
+        <!-- Scene 3 : Health Q1 -->
+        <section id="sec-3">
+            <video src="videos/3.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <p>ข่าวสุขภาพที่อ้างผลเกินจริง<br>คุณมั่นใจแค่ไหนว่าเป็นความจริง</p>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “ข่าวสุขภาพต้องระวังเป็นพิเศษ...เชื่อผิด อาจอันตรายได้”
+                </div>
+                <div class="choices">
+                    <button class="btn wrong-choice" data-target="sec-3-2">แชร์ข่าวนี้ทันที</button>
+                    <button class="btn correct-choice" data-target="sec-3-1">ไม่แชร์ และหาข้อมูลก่อน</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 3.1 : Health Correct -->
+        <section id="sec-3-1">
+            <video src="videos/3.1.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <div class="badge badge-success">ถูกต้อง!</div>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “ดีมาก ข่าวสุขภาพต้องดูแหล่งที่มาก่อนเสมอ”
+                </div>
+                <button class="btn primary go-next" data-target="sec-4">ไปต่อ</button>
+            </div>
+        </section>
+
+        <!-- Scene 3.2 : Health Wrong -->
+        <section id="sec-3-2">
+            <video src="videos/3.2.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <div class="badge badge-danger">พลาดแล้ว!</div>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “แบบนี้อันตรายนะ เรื่องสุขภาพพลาดไม่ได้”
+                </div>
+                <button class="btn primary go-next" data-target="sec-4">ไปต่อ</button>
+            </div>
+        </section>
+
+        <!-- Scene 4 : Flood Q2 -->
+        <section id="sec-4">
+            <video src="videos/4.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <p>ภาพสะเทือนใจ<br>ไม่ได้แปลว่าเป็นเหตุการณ์ปัจจุบันเสมอไป</p>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “ภาพดูน่ากลัวก็จริง...แต่เราแน่ใจแล้วหรือว่านี่คือเหตุการณ์ล่าสุด”
+                </div>
+                <div class="choices">
+                    <button class="btn correct-choice" data-target="sec-4-1">ตรวจสอบที่มาของภาพก่อน</button>
+                    <button class="btn wrong-choice" data-target="sec-4-2">แชร์เพื่อช่วยคนอื่นด่วนที่สุด</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 4.1 : Flood Correct -->
+        <section id="sec-4-1">
+            <video src="videos/4.1.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <div class="badge badge-success">ถูกต้อง!</div>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “ดีมาก ภาพเก่าถ้าแชร์ผิดเวลา คนจะตื่นตระหนก”
+                </div>
+                <button class="btn primary go-next" data-target="sec-5">ไปต่อ</button>
+            </div>
+        </section>
+
+        <!-- Scene 4.2 : Flood Wrong -->
+        <section id="sec-4-2">
+            <video src="videos/4.2.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <div class="badge badge-danger">พลาดแล้ว!</div>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “นี่แหละที่เรียกว่ารูปเก่าเล่าใหม่”
+                </div>
+                <button class="btn primary go-next" data-target="sec-5">ไปต่อ</button>
+            </div>
+        </section>
+
+        <!-- Scene 5 : Scam Q3 -->
+        <section id="sec-5">
+            <video src="videos/5.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <p>ข้อความเร่งด่วน<br>มักมากับความเสี่ยง</p>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “ถ้าเขารีบให้เราแชร์หรือกดลิงก์...ให้สงสัยไว้ก่อน”
+                </div>
+                <div class="choices">
+                    <button class="btn wrong-choice" data-target="sec-5-2">รีบกรอกข้อมูลเดี๋ยวนี้เลย!</button>
+                    <button class="btn correct-choice" data-target="sec-5-1">ไม่กดลิงก์ แต่โทรหาธนาคารโดยตรง</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 5.1 : Scam Correct -->
+        <section id="sec-5-1">
+            <video src="videos/5.1.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <div class="badge badge-success">ถูกต้อง!</div>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “คิดก่อนคลิก แบบนี้แหละปลอดภัย”
+                </div>
+                <button class="btn primary show-result">ไปต่อ</button>
+            </div>
+        </section>
+
+        <!-- Scene 5.2 : Scam Wrong -->
+        <section id="sec-5-2">
+            <video src="videos/5.2.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <div class="badge badge-danger">พลาดแล้ว!</div>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “รีบแบบนี้ เขาถึงหลอกได้ง่าย”
+                </div>
+                <button class="btn primary show-result">ไปต่อ</button>
+            </div>
+        </section>
+
+        <!-- Scene 6 : Win Ending -->
+        <section id="sec-6">
+            <video src="videos/6.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <h1 style="color: #4ade80;">ภารกิจสำเร็จ!</h1>
+                <p>การหยุดคิดก่อนแชร์...ช่วยป้องกันข่าวปลอมได้จริง ๆ</p>
+                <div class="dialog-box">
+                    <strong>พี่บก.:</strong> “คุณทำได้เยี่ยมมาก! การมีสติและคัดกรองข้อมูลของคุณเป็นตัวอย่างที่ดีเยี่ยม
+                    จำไว้เสมอนะครับว่าเราคือปราการด่านแรก!”
+                </div>
+                <div class="choices">
+                    <button class="btn secondary restart-btn">เล่นอีกครั้ง</button>
+                    <button class="btn primary"
+                        onclick="alert('ขอบคุณที่ร่วมเป็นส่วนหนึ่งในการทำให้สังคมปลอดภัยครับ!')">ภูมิใจแชร์ผลลัพธ์</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 7 : Lose Ending -->
+        <section id="sec-7">
+            <video src="videos/7.mp4" autoplay muted playsinline class="bg-video"></video>
+            <div class="overlay"></div>
+            <div class="content">
+                <h1 style="color: #f87171;">ภารกิจล้มเหลว!</h1>
+                <p>ข่าวปลอมเพียงไม่กี่ครั้ง...อาจทำลายความเชื่อใจทั้งหมดได้</p>
+                <div class="dialog-box" style="border-left-color: #f87171;">
+                    <strong>พี่บก.:</strong> “คิดก่อนแชร์สิ แบบนี้มันอันตราย กลับไปเริ่มใหม่ แล้วตั้งใจให้มากกว่านี้”
+                </div>
+                <button class="btn secondary restart-btn">เริ่มเรียนรู้ใหม่</button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="scripts/state.js"></script>
+    <script src="scripts/navigation.js"></script>
+    <script src="scripts/ending-check.js"></script>
+    <script src="scripts/fade.js"></script>
+    <script src="scripts/particles.js"></script>
+</body>
+
+</html>
